@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: HALO — XLeaders Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:sans-serif;}
+.deck-wrap{width:100%;max-width:860px;position:relative;}
+.slide{display:none;width:100%;}
+.slide.on{display:block;}
+.nav-bar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;padding:10px 0 0;}
+.nav-btn{background:#222;border:1px solid #444;color:#ccc;font-size:13px;padding:7px 22px;border-radius:5px;cursor:pointer;font-family:sans-serif;transition:background 0.15s;}
+.nav-btn:hover:not(:disabled){background:#C22620;color:#fff;border-color:#C22620;}
+.nav-btn:disabled{opacity:0.3;cursor:default;}
+.nav-center{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;padding:0 16px;}
+.progress-track{width:100%;height:3px;background:#333;border-radius:2px;}
+.progress-fill{height:3px;background:#C22620;border-radius:2px;transition:width 0.25s;}
+.counter{font-family:sans-serif;font-size:11px;color:#666;letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<div class="deck-wrap">
+  <!-- SLIDE 0 -->
+  <div class="slide on" id="s0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  .s0q{font-family:'Oswald',sans-serif;background:#C22620;min-height:520px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+  .bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Oswald',sans-serif;font-size:220px;font-weight:700;color:rgba(0,0,0,0.08);white-space:nowrap;letter-spacing:-8px;pointer-events:none;user-select:none;}
+  .content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 80px;position:relative;z-index:2;text-align:center;}
+  .question-mark{font-family:'Oswald',sans-serif;font-size:120px;font-weight:700;color:rgba(255,255,255,0.12);line-height:1;margin-bottom:-20px;}
+  .question{font-family:'Oswald',sans-serif;font-size:48px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:32px;}
+  .question span{color:#D4AF37;}
+  .divider{width:80px;height:4px;background:#D4AF37;margin:0 auto;}
+  .footer{padding:14px 40px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.15);position:relative;z-index:2;}
+  .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;}
+  .ft-gold{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;color:#D4AF37;letter-spacing:2px;}
+</style>
+<div class="s0q">
+  <div class="bg-text">?</div>
+  <div class="content">
+    <div class="question-mark">?</div>
+    <div class="question">Các con vật này<br>có <span>điểm gì chung</span>?</div>
+    <div class="divider"></div>
+  </div>
+  <div class="footer">
+    <span class="ft">XLeaders Academy</span>
+    <span class="ft-gold">XLEADERS</span>
+    <span class="ft">xleaders.vn</span>
+  </div>
+</div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <div class="slide" id="s1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+  .s1{font-family:'Oswald',sans-serif;background:#C22620;min-height:520px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+  .s1 .bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Oswald',sans-serif;font-size:200px;font-weight:700;color:rgba(0,0,0,0.08);white-space:nowrap;letter-spacing:-6px;pointer-events:none;user-select:none;}
+  .s1 .body{flex:1;padding:32px 40px 20px;position:relative;z-index:2;}
+  .s1 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .s1 .card{background:#fff;border-radius:10px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:default;transition:transform 0.18s;}
+  .s1 .card:hover{transform:translateY(-5px) rotate(-1deg);}
+  .s1 .card.rr:hover{transform:translateY(-5px) rotate(1deg);}
+  .s1 .emoji{font-size:34px;line-height:1;}
+  .s1 .name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;color:#1a1a1a;text-align:center;}
+  .s1 .cat{font-family:'Oswald',sans-serif;font-size:9px;font-weight:400;letter-spacing:1.8px;text-transform:uppercase;text-align:center;}
+  .s1 .cat-pet{color:#C22620;}
+  .s1 .cat-poultry{color:#B8860B;}
+  .s1 .cat-livestock{color:#555;}
+  .s1 .cat-aqua{color:#C22620;}
+  .s1 .cat-other{color:#B8860B;}
+  .s1 .accent{height:3px;width:28px;border-radius:2px;margin-top:2px;}
+  .s1 .acc-red{background:#C22620;}
+  .s1 .acc-gold{background:#D4AF37;}
+  .s1 .acc-gray{background:#888;}
+  .s1 .span2{grid-column:span 2;flex-direction:row;justify-content:center;padding:14px 18px;gap:14px;}
+  .s1 .span2 .emoji{font-size:30px;}
+  .s1 .span2 .name{font-size:15px;}
+  .s1 .span2 .text-block{display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+  .s1 .ghost{opacity:0;pointer-events:none;}
+  .s1 .footer{padding:12px 40px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.15);position:relative;z-index:2;}
+  .s1 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;}
+  .s1 .ft-gold{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;color:#D4AF37;letter-spacing:2px;}
+</style>
+<div class="s1">
+  <div class="bg-text">HALO</div>
+  <div class="body">
+    <div class="grid">
+      <div class="card"><div class="emoji">🐶</div><div class="name">Chó</div><div class="cat cat-pet">Thú cưng</div><div class="accent acc-red"></div></div>
+      <div class="card rr"><div class="emoji">🐱</div><div class="name">Mèo</div><div class="cat cat-pet">Thú cưng</div><div class="accent acc-red"></div></div>
+      <div class="card"><div class="emoji">🐔</div><div class="name">Gà</div><div class="cat cat-poultry">Gia cầm</div><div class="accent acc-gold"></div></div>
+      <div class="card rr"><div class="emoji">🦆</div><div class="name">Vịt</div><div class="cat cat-poultry">Gia cầm</div><div class="accent acc-gold"></div></div>
+      <div class="card"><div class="emoji">🐴</div><div class="name">Ngựa</div><div class="cat cat-other">Khác</div><div class="accent acc-gold"></div></div>
+      <div class="card span2"><div class="emoji">🐄</div><div class="text-block"><div class="name">Bò</div><div class="cat cat-livestock">Gia súc</div><div class="accent acc-gray"></div></div></div>
+      <div class="card span2 rr"><div class="emoji">🐷</div><div class="text-block"><div class="name">Heo</div><div class="cat cat-livestock">Gia súc</div><div class="accent acc-gray"></div></div></div>
+      <div class="card ghost"></div>
+      <div class="card"><div class="emoji">🐟</div><div class="name">Cá</div><div class="cat cat-aqua">Thủy hải sản</div><div class="accent acc-red"></div></div>
+      <div class="card rr"><div class="emoji">🦐</div><div class="name">Tôm</div><div class="cat cat-aqua">Thủy hải sản</div><div class="accent acc-red"></div></div>
+      <div class="card"><div class="emoji">🦑</div><div class="name">Mực</div><div class="cat cat-aqua">Thủy hải sản</div><div class="accent acc-red"></div></div>
+      <div class="card rr"><div class="emoji">🦀</div><div class="name">Cua</div><div class="cat cat-aqua">Thủy hải sản</div><div class="accent acc-red"></div></div>
+      <div class="card ghost"></div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" id="s2">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s2{font-family:'Aptos Display',sans-serif;background:#fff;}
+  .s2 .s-header{background:#C22620;padding:24px 40px 20px;position:relative;}
+  .s2 .s-header::after{content:'';position:absolute;bottom:-12px;left:40px;width:60px;height:4px;background:#D4AF37;}
+  .s2 .s-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:#fff;margin:0;}
+  .s2 .s-sub{font-family:'Oswald',sans-serif;font-size:13px;color:rgba(255,255,255,0.65);margin-top:5px;}
+  .s2 .s-body{padding:30px 40px 24px;}
+  .s2 .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+  .s2 .metric{background:#faf9f7;border-radius:10px;padding:16px 18px;border-left:3px solid #C22620;}
+  .s2 .metric.gold{border-left-color:#D4AF37;}
+  .s2 .metric.dark{border-left-color:#333;}
+  .s2 .metric-val{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:#C22620;line-height:1;}
+  .s2 .metric.gold .metric-val{color:#B8860B;}
+  .s2 .metric.dark .metric-val{color:#333;}
+  .s2 .metric-unit{font-family:'Oswald',sans-serif;font-size:14px;font-weight:400;}
+  .s2 .metric-label{font-size:12px;color:#888;margin-top:5px;line-height:1.4;}
+  .s2 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .s2 .panel{background:#faf9f7;border-radius:10px;padding:18px 20px;}
+  .s2 .panel-full{grid-column:1/-1;}
+  .s2 .col-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid #ede9e2;}
+  .s2 .item-list{display:flex;flex-direction:column;gap:8px;}
+  .s2 .item{display:flex;gap:9px;align-items:flex-start;}
+  .s2 .dot{width:3px;height:3px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+  .s2 .dot-red{background:#C22620;}
+  .s2 .dot-gold{background:#D4AF37;}
+  .s2 .dot-dark{background:#555;}
+  .s2 .item-text{font-size:12.5px;color:#444;line-height:1.6;}
+  .s2 .item-text strong{color:#C22620;font-weight:500;}
+  .s2 .item-text.gold strong{color:#B8860B;}
+  .s2 .luong-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .s2 .luong-card{background:#fff;border:0.5px solid #e8e5e0;border-radius:8px;padding:12px 14px;}
+  .s2 .luong-num{font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#D4AF37;letter-spacing:1.5px;margin-bottom:5px;}
+  .s2 .luong-title{font-size:12.5px;font-weight:500;color:#1a1a1a;margin-bottom:4px;}
+  .s2 .luong-desc{font-size:11.5px;color:#777;line-height:1.5;}
+  .s2 .footer{background:#1a1a1a;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;}
+  .s2 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;}
+  .s2 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s2">
+  <div class="s-header">
+    <h1 class="s-title">HALO — Bối cảnh doanh nghiệp</h1>
+    <p class="s-sub">Tính đến năm 2021</p>
+  </div>
+  <div class="s-body">
+    <div class="metrics-row">
+      <div class="metric"><div class="metric-val">20 <span class="metric-unit">năm</span></div><div class="metric-label">Thành lập 2001 — hoạt động liên tục đến 2021</div></div>
+      <div class="metric gold"><div class="metric-val">770 <span class="metric-unit">người</span></div><div class="metric-label">Tổng nhân sự toàn hệ thống</div></div>
+      <div class="metric dark"><div class="metric-val">850 <span class="metric-unit">tỷ</span></div><div class="metric-label">Doanh thu 2021–2022. Mục tiêu 2023: 1.000 tỷ đồng</div></div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <div class="col-title">Tiềm lực tài chính</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Tích lũy tài sản lớn sau 20 năm hoạt động</div></div>
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Doanh thu ổn định <strong>850 tỷ/năm</strong> trong 2021–2022</div></div>
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Đặt mục tiêu cán mốc <strong>1.000 tỷ đồng</strong> năm 2023</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Ngành hàng & Danh mục sản phẩm</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-gold"></div><div class="item-text gold">Lĩnh vực: <strong>Thuốc thú y & chế phẩm</strong> dùng trong ngành chăn nuôi</div></div>
+          <div class="item"><div class="dot dot-gold"></div><div class="item-text">Kháng sinh | Vắc xin (phòng bệnh) | Vitamin (tăng trọng, sức đề kháng)</div></div>
+          <div class="item"><div class="dot dot-gold"></div><div class="item-text">Thuốc sát trùng / tiệt trùng | Các loại thuốc khác</div></div>
+        </div>
+      </div>
+      <div class="panel panel-full">
+        <div class="col-title">Hai luồng vận hành sản xuất</div>
+        <div class="luong-grid">
+          <div class="luong-card"><div class="luong-num">LUỒNG 01</div><div class="luong-title">Nhập khẩu & phân phối</div><div class="luong-desc">Nhập khẩu sản phẩm từ nước ngoài, phân phối ra thị trường Việt Nam qua hệ thống đại lý cấp tỉnh, huyện.</div></div>
+          <div class="luong-card"><div class="luong-num">LUỒNG 02</div><div class="luong-title">Sản xuất trong nước</div><div class="luong-desc">Sau khi tích lũy đủ công thức, thị trường và lợi thế thương hiệu — liên doanh với đối tác nước ngoài lập nhà máy sản xuất tại Việt Nam.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" id="s3">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s3{font-family:'Aptos Display',sans-serif;background:#fff;}
+  .s3 .s-header{background:#C22620;padding:24px 40px 20px;position:relative;}
+  .s3 .s-header::after{content:'';position:absolute;bottom:-12px;left:40px;width:60px;height:4px;background:#D4AF37;}
+  .s3 .s-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:#fff;margin:0;}
+  .s3 .s-body{padding:30px 40px 24px;}
+  .s3 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .s3 .panel{background:#faf9f7;border-radius:10px;padding:18px 20px;}
+  .s3 .col-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid #ede9e2;}
+  .s3 .tier-stack{display:flex;flex-direction:column;gap:10px;}
+  .s3 .tier{border-radius:8px;padding:13px 15px;border-left:4px solid #C22620;background:#fff;}
+  .s3 .tier.t2{border-left-color:#D4AF37;}
+  .s3 .tier.t3{border-left-color:#ccc;}
+  .s3 .tier-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .s3 .tier-badge{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;color:#C22620;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+  .s3 .tier.t2 .tier-badge{color:#B8860B;}
+  .s3 .tier.t3 .tier-badge{color:#999;}
+  .s3 .tier-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px;}
+  .s3 .tier-desc{font-size:11.5px;color:#666;line-height:1.55;}
+  .s3 .tier-pct{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:#C22620;white-space:nowrap;text-align:right;}
+  .s3 .tier.t2 .tier-pct{color:#B8860B;}
+  .s3 .tier.t3 .tier-pct{color:#ccc;}
+  .s3 .tier-pct-label{font-size:9px;color:#bbb;letter-spacing:1px;text-align:right;font-family:'Oswald',sans-serif;}
+  .s3 .right-col{display:flex;flex-direction:column;gap:14px;}
+  .s3 .flow-panel{background:#faf9f7;border-radius:10px;padding:16px 18px;}
+  .s3 .flow-nodes{display:flex;flex-direction:column;gap:0;}
+  .s3 .fnode{border-radius:7px;padding:11px 14px;}
+  .s3 .fn-red{background:#C22620;}
+  .s3 .fn-dark{background:#1a1a1a;}
+  .s3 .fn-light{background:#f0ede8;}
+  .s3 .fn-label{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;}
+  .s3 .fn-label.light{color:rgba(255,255,255,0.55);}
+  .s3 .fn-label.dark{color:rgba(255,255,255,0.45);}
+  .s3 .fn-label.muted{color:#aaa;}
+  .s3 .fn-name{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;}
+  .s3 .fn-name.light{color:#fff;}
+  .s3 .fn-name.dark{color:#fff;}
+  .s3 .fn-name.muted{color:#333;}
+  .s3 .fn-sub{font-size:11px;margin-top:2px;}
+  .s3 .fn-sub.light{color:rgba(255,255,255,0.7);}
+  .s3 .fn-sub.dark{color:rgba(255,255,255,0.5);}
+  .s3 .fn-sub.muted{color:#777;}
+  .s3 .arrow-mid{display:flex;align-items:center;padding:5px 14px;gap:8px;}
+  .s3 .arrow-icon{color:#C22620;font-size:14px;font-weight:700;}
+  .s3 .arrow-tag{font-family:'Oswald',sans-serif;font-size:10px;color:#C22620;font-weight:500;}
+  .s3 .pull-panel{background:#fff7e6;border:1px solid #D4AF37;border-radius:10px;padding:14px 16px;}
+  .s3 .pull-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#B8860B;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;}
+  .s3 .pull-items{display:flex;flex-direction:column;gap:7px;}
+  .s3 .pull-item{display:flex;gap:8px;align-items:flex-start;}
+  .s3 .pull-dot{width:3px;height:3px;border-radius:50%;background:#D4AF37;margin-top:6px;flex-shrink:0;}
+  .s3 .pull-text{font-size:12px;color:#7a5c00;line-height:1.55;}
+  .s3 .pull-text strong{font-weight:500;}
+  .s3 .sales-panel{background:#faf9f7;border-radius:10px;padding:14px 16px;}
+  .s3 .sales-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .s3 .sales-card{background:#fff;border:0.5px solid #e8e5e0;border-radius:7px;padding:11px 13px;}
+  .s3 .sales-num{font-family:'Oswald',sans-serif;font-size:10px;color:#C22620;font-weight:600;letter-spacing:1px;margin-bottom:4px;}
+  .s3 .sales-role{font-size:12.5px;font-weight:500;color:#1a1a1a;margin-bottom:3px;}
+  .s3 .sales-desc{font-size:11px;color:#777;line-height:1.5;}
+  .s3 .logic-bar{background:#1a1a1a;border-radius:8px;padding:11px 18px;display:flex;align-items:center;gap:12px;margin-top:14px;}
+  .s3 .logic-sep{width:1px;height:24px;background:rgba(255,255,255,0.12);}
+  .s3 .logic-item{display:flex;flex-direction:column;gap:2px;}
+  .s3 .logic-tag{font-family:'Oswald',sans-serif;font-size:9px;color:#D4AF37;letter-spacing:1.5px;text-transform:uppercase;}
+  .s3 .logic-val{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;color:#fff;}
+  .s3 .footer{background:#1a1a1a;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;}
+  .s3 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);}
+  .s3 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s3">
+  <div class="s-header"><h1 class="s-title">Thị trường & Mô hình bán hàng</h1></div>
+  <div class="s-body">
+    <div class="two-col">
+      <div>
+        <div class="panel" style="margin-bottom:14px;">
+          <div class="col-title">3 tầng khách hàng — Trước 2021</div>
+          <div class="tier-stack">
+            <div class="tier"><div class="tier-row"><div><div class="tier-badge">Tầng 1</div><div class="tier-name">Nông hộ</div><div class="tier-desc">≤500 gà/vịt | ≤50 heo. Mua qua đại lý cấp tỉnh/huyện, được nợ tiền, phụ thuộc hỗ trợ kỹ thuật từ đại lý. Không có bộ phận kỹ thuật riêng.</div></div><div><div class="tier-pct">~70%</div><div class="tier-pct-label">thị trường</div></div></div></div>
+            <div class="tier t2"><div class="tier-row"><div><div class="tier-badge">Tầng 2</div><div class="tier-name">Trang trại vừa</div><div class="tier-desc">Quy mô lớn hơn, tự đầu tư bộ phận kỹ thuật riêng, có quyền đàm phán về giá và điều kiện mua hàng.</div></div><div><div class="tier-pct">~25%</div><div class="tier-pct-label">thị trường</div></div></div></div>
+            <div class="tier t3"><div class="tier-row"><div><div class="tier-badge">Tầng 3</div><div class="tier-name">Tập đoàn chăn nuôi lớn</div><div class="tier-desc">Phủ toàn thị trường. Có Giám đốc Kỹ thuật chuyên môn cao. Nhập khẩu trực tiếp.</div></div><div><div class="tier-pct">~5%</div><div class="tier-pct-label">thị trường</div></div></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="col-title">Đội ngũ bán hàng — 180 Bác sĩ Thú y</div>
+          <div class="sales-row">
+            <div class="sales-card"><div class="sales-num">SALE</div><div class="sales-role">Bác sĩ Thú y</div><div class="sales-desc">Tiếp cận và bán sỉ cho đại lý cấp tỉnh, huyện. Tư vấn sản phẩm, xây quan hệ với đại lý.</div></div>
+            <div class="sales-card"><div class="sales-num" style="color:#B8860B;">KỸ THUẬT</div><div class="sales-role">Bác sĩ Thú y trẻ</div><div class="sales-desc">Xuống trang trại, nông hộ — tư vấn, hướng dẫn tiêm phòng, chữa bệnh → tạo pull demand cho đại lý.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="flow-panel">
+          <div class="col-title">Luồng phân phối</div>
+          <div class="flow-nodes">
+            <div class="fnode fn-red"><div class="fn-label light">Nhà sản xuất / Nhập khẩu</div><div class="fn-name light">HALO</div><div class="fn-sub light">Bán sỉ qua đại lý cấp tỉnh, huyện</div></div>
+            <div class="arrow-mid"><div class="arrow-icon">↓</div><div class="arrow-tag">Payer — người trả tiền, ôm hàng trước</div></div>
+            <div class="fnode fn-dark"><div class="fn-label dark">Kênh phân phối</div><div class="fn-name dark">Đại lý cấp tỉnh / huyện</div><div class="fn-sub dark">Bỏ tiền nhập hàng, phân phối đến trang trại & nông hộ</div></div>
+            <div class="arrow-mid"><div class="arrow-icon">↓</div><div class="arrow-tag">End User — người tạo pull demand</div></div>
+            <div class="fnode fn-light"><div class="fn-label muted">Người dùng thực</div><div class="fn-name muted">Nông hộ / Trang trại</div><div class="fn-sub muted">Quyết định thương hiệu được chọn</div></div>
+          </div>
+        </div>
+        <div class="pull-panel">
+          <div class="pull-title">Cơ chế Pull Demand</div>
+          <div class="pull-items">
+            <div class="pull-item"><div class="pull-dot"></div><div class="pull-text">Đội kỹ thuật xuống trang trại, nông hộ → tư vấn, hướng dẫn tiêm phòng → nông hộ quen dùng thuốc Halo</div></div>
+            <div class="pull-item"><div class="pull-dot"></div><div class="pull-text">Nông hộ thấy hiệu quả → ra đại lý <strong>đòi mua đúng tên thuốc Halo</strong> → ép đại lý phải nhập hàng Halo</div></div>
+            <div class="pull-item"><div class="pull-dot"></div><div class="pull-text">Doanh số Halo tính theo <strong>đơn hàng xuất cho đại lý + tiền thu về</strong> — không theo doanh số bán ra thị trường thực</div></div>
+          </div>
+        </div>
+        <div class="logic-bar">
+          <div class="logic-item"><div class="logic-tag">Đại lý</div><div class="logic-val">Payer</div></div>
+          <div class="logic-sep"></div>
+          <div class="logic-item"><div class="logic-tag">Nông hộ / Trang trại</div><div class="logic-val">End User</div></div>
+          <div class="logic-sep"></div>
+          <div class="logic-item"><div class="logic-tag">Cơ chế thắng</div><div class="logic-val">Chinh phục End User → Đại lý tự kéo hàng</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide" id="s4">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s4{font-family:'Aptos Display',sans-serif;background:#fff;}
+  .s4 .s-header{background:#C22620;padding:24px 40px 20px;position:relative;}
+  .s4 .s-header::after{content:'';position:absolute;bottom:-12px;left:40px;width:60px;height:4px;background:#D4AF37;}
+  .s4 .s-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:#fff;margin:0;}
+  .s4 .s-body{padding:30px 40px 24px;}
+  .s4 .two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;}
+  .s4 .panel{background:#faf9f7;border-radius:10px;padding:18px 20px;}
+  .s4 .col-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid #ede9e2;}
+  .s4 .item-list{display:flex;flex-direction:column;gap:8px;}
+  .s4 .item{display:flex;gap:9px;align-items:flex-start;}
+  .s4 .dot{width:3px;height:3px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+  .s4 .dot-red{background:#C22620;}
+  .s4 .dot-gold{background:#D4AF37;}
+  .s4 .item-text{font-size:12.5px;color:#444;line-height:1.6;}
+  .s4 .item-text strong{color:#C22620;font-weight:500;}
+  .s4 .brand-flow{margin-top:16px;}
+  .s4 .product-source{background:#C22620;border-radius:8px;padding:12px 16px;text-align:center;margin-bottom:10px;}
+  .s4 .ps-label{font-family:'Oswald',sans-serif;font-size:9px;color:rgba(255,255,255,0.55);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+  .s4 .ps-name{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:#fff;}
+  .s4 .ps-sub{font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px;}
+  .s4 .arrow-row{display:flex;align-items:center;gap:0;justify-content:center;margin-bottom:10px;}
+  .s4 .arr{font-family:'Oswald',sans-serif;font-size:18px;color:#C22620;font-weight:700;}
+  .s4 .arr-label{font-family:'Oswald',sans-serif;font-size:10px;color:#C22620;margin:0 8px;}
+  .s4 .brand-targets{display:flex;flex-direction:column;gap:8px;}
+  .s4 .bt{border-radius:7px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;}
+  .s4 .bt-a{background:#fff8f8;border:1px solid #e8c0c0;border-left:3px solid #C22620;}
+  .s4 .bt-b{background:#fffdf5;border:1px solid #e8dfa0;border-left:3px solid #D4AF37;}
+  .s4 .bt-c{background:#f8f8f8;border:1px solid #ddd;border-left:3px solid #888;}
+  .s4 .bt-name{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:#1a1a1a;}
+  .s4 .bt-sub{font-size:11px;color:#888;margin-top:2px;}
+  .s4 .bt-badge{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;letter-spacing:1px;padding:3px 8px;border-radius:4px;}
+  .s4 .badge-red{background:#fff0f0;color:#C22620;}
+  .s4 .badge-gold{background:#fffaee;color:#B8860B;}
+  .s4 .badge-gray{background:#f5f5f5;color:#888;}
+  .s4 .logic-strip{background:#1a1a1a;border-radius:8px;padding:12px 18px;display:flex;align-items:center;gap:12px;margin-top:16px;}
+  .s4 .ls-icon{width:28px;height:28px;border-radius:6px;background:#D4AF37;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+  .s4 .ls-text{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;color:#fff;}
+  .s4 .ls-text span{color:#D4AF37;}
+  .s4 .footer{background:#1a1a1a;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;}
+  .s4 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);}
+  .s4 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s4">
+  <div class="s-header"><h1 class="s-title">Chiến lược đa thương hiệu</h1></div>
+  <div class="s-body">
+    <div class="two-col">
+      <div class="panel">
+        <div class="col-title">Nguyên tắc thiết kế</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Halo <strong>không phân chia sản phẩm theo loài vật</strong> — phân chia theo thương hiệu để phủ thị trường không xung đột kênh</div></div>
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Cùng 1 loại kháng sinh → đóng gói dưới <strong>3 thương hiệu A, B, C</strong> → bán độc quyền cho 3 đại lý khác nhau trong cùng 1 tỉnh</div></div>
+          <div class="item"><div class="dot dot-red"></div><div class="item-text">Đại lý nào muốn độc quyền → Halo tạo thương hiệu riêng cho đại lý đó — cùng sản phẩm gốc, khác tên</div></div>
+          <div class="item"><div class="dot dot-gold"></div><div class="item-text">Áp dụng cho toàn bộ danh mục: kháng sinh, vắc xin, vitamin — mỗi ngành hàng đều có đa thương hiệu</div></div>
+          <div class="item"><div class="dot dot-gold"></div><div class="item-text">Thị trường nào cũng vào được theo cách này — <strong>không để lọt một đồng doanh thu nào</strong> trong tầm với</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="col-title">Cơ chế phủ thị trường — Ví dụ: Kháng sinh</div>
+          <div class="brand-flow">
+            <div class="product-source"><div class="ps-label">1 sản phẩm gốc</div><div class="ps-name">KHÁNG SINH</div><div class="ps-sub">Cùng công thức — khác tên thương hiệu</div></div>
+            <div class="arrow-row"><div class="arr">↓</div><div class="arr-label">đóng gói thành</div></div>
+            <div class="brand-targets">
+              <div class="bt bt-a"><div class="bt-left"><div class="bt-name">Thương hiệu A</div><div class="bt-sub">Độc quyền Đại lý A — tỉnh X</div></div><div class="bt-badge badge-red">Đại lý A</div></div>
+              <div class="bt bt-b"><div class="bt-left"><div class="bt-name">Thương hiệu B</div><div class="bt-sub">Độc quyền Đại lý B — tỉnh X</div></div><div class="bt-badge badge-gold">Đại lý B</div></div>
+              <div class="bt bt-c"><div class="bt-left"><div class="bt-name">Thương hiệu C</div><div class="bt-sub">Độc quyền Đại lý C — tỉnh X</div></div><div class="bt-badge badge-gray">Đại lý C</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="logic-strip"><div class="ls-icon">→</div><div class="ls-text">Dù đại lý nào thắng trong tỉnh — <span>doanh thu vẫn về Halo</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide" id="s5">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s5{font-family:'Aptos Display',sans-serif;background:#fff;}
+  .s5 .s-header{background:#C22620;padding:24px 40px 20px;position:relative;}
+  .s5 .s-header::after{content:'';position:absolute;bottom:-12px;left:40px;width:60px;height:4px;background:#D4AF37;}
+  .s5 .s-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:#fff;margin:0;}
+  .s5 .s-body{padding:26px 40px 22px;}
+  .s5 .two-col{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;margin-bottom:14px;}
+  .s5 .panel{background:#faf9f7;border-radius:10px;padding:16px 18px;}
+  .s5 .col-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid #ede9e2;}
+  .s5 .org{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .s5 .org-mother{background:#C22620;border-radius:8px;padding:10px 32px;text-align:center;margin-bottom:0;}
+  .s5 .org-mother-name{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;color:#fff;}
+  .s5 .org-mother-sub{font-size:10px;color:rgba(255,255,255,0.6);margin-top:1px;}
+  .s5 .org-line-down{width:1px;height:16px;background:#C22620;margin:0 auto;}
+  .s5 .pn-label-top{font-family:'Oswald',sans-serif;font-size:9px;color:#aaa;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+  .s5 .pn-row{display:flex;gap:5px;justify-content:center;margin-bottom:5px;}
+  .s5 .pn{background:#fff;border:1px solid #e0ddd8;border-radius:5px;padding:6px 6px;text-align:center;min-width:44px;}
+  .s5 .pn.active{border-color:#C22620;background:#fff8f8;}
+  .s5 .pn-name{font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;color:#C22620;}
+  .s5 .sx-node{background:#fff;border:2px dashed #888;border-radius:8px;padding:10px 16px;text-align:center;min-width:80px;}
+  .s5 .sx-label{font-family:'Oswald',sans-serif;font-size:9px;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+  .s5 .sx-name{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:#555;}
+  .s5 .sx-sub{font-size:9px;color:#aaa;margin-top:3px;line-height:1.4;}
+  .s5 .org-line-down-gray{width:1px;height:12px;background:#aaa;margin:0 auto;}
+  .s5 .func-row{display:flex;gap:5px;justify-content:center;margin-top:0;}
+  .s5 .func-tag{font-size:10px;background:#f5f5f5;border:0.5px solid #ddd;border-radius:4px;padding:4px 7px;color:#555;font-family:'Oswald',sans-serif;white-space:nowrap;}
+  .s5 .sx-func{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:12px;}
+  .s5 .sx-func-tag{font-size:10px;background:#f5f5f5;border:0.5px solid #bbb;border-radius:4px;padding:4px 10px;color:#555;font-family:'Oswald',sans-serif;white-space:nowrap;text-align:center;}
+  .s5 .sx-func-note{font-size:9px;color:#aaa;font-style:italic;text-align:center;line-height:1.4;}
+  .s5 .reason-list{display:flex;flex-direction:column;gap:10px;}
+  .s5 .reason-item{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #ede9e2;}
+  .s5 .reason-item:last-child{border-bottom:none;padding-bottom:0;}
+  .s5 .r-num{width:24px;height:24px;border-radius:5px;background:#C22620;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;color:#fff;}
+  .s5 .r-num.gold{background:#D4AF37;}
+  .s5 .r-num.gray{background:#666;}
+  .s5 .r-title{font-family:'Oswald',sans-serif;font-size:11.5px;font-weight:600;color:#1a1a1a;margin-bottom:3px;}
+  .s5 .r-desc{font-size:11px;color:#555;line-height:1.55;}
+  .s5 .insight-bar{background:#1a1a1a;border-radius:8px;padding:11px 20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;}
+  .s5 .ib-label{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#D4AF37;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+  .s5 .ib-text{font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;}
+  .s5 .ib-text strong{color:#D4AF37;font-weight:500;}
+  .s5 .footer{background:#1a1a1a;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;}
+  .s5 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);}
+  .s5 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s5">
+  <div class="s-header"><h1 class="s-title">Cấu trúc 7 pháp nhân</h1></div>
+  <div class="s-body">
+    <div class="two-col">
+      <div class="panel">
+        <div class="col-title">Sơ đồ cấu trúc tổ chức</div>
+        <div class="org">
+          <div class="org-mother"><div class="org-mother-name">HALO — Công ty mẹ</div><div class="org-mother-sub">Marketing | Tài chính & Kế toán | Hành chính Nhân sự | IT | Vận chuyển</div></div>
+          <div class="org-line-down"></div>
+          <div style="width:100%;border-top:1.5px solid #C22620;"></div>
+          <div style="display:flex;width:100%;gap:0;align-items:flex-start;margin-top:0;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding-top:12px;border-right:1px dashed #ddd;padding-right:10px;">
+              <div class="pn-label-top">7 Công ty con — theo Ngành hàng × Vùng miền</div>
+              <div class="pn-row">
+                <div class="pn active"><div class="pn-name">A-Bắc</div></div>
+                <div class="pn active"><div class="pn-name">A-Nam</div></div>
+                <div class="pn active"><div class="pn-name">B-Bắc</div></div>
+                <div class="pn active"><div class="pn-name">B-Nam</div></div>
+              </div>
+              <div class="pn-row">
+                <div class="pn active"><div class="pn-name">C-Bắc</div></div>
+                <div class="pn active"><div class="pn-name">C-Nam</div></div>
+                <div class="pn active"><div class="pn-name">C-Trung</div></div>
+              </div>
+              <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#D4AF37;margin:6px 0 8px;font-weight:500;letter-spacing:1px;">GĐ + Phó GĐ | Tầm nhìn | Sứ mệnh | Website | Fanpage riêng</div>
+              <div style="width:1px;height:12px;background:#C22620;"></div>
+              <div style="width:80%;border-top:1px solid #C22620;"></div>
+              <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#aaa;letter-spacing:1.5px;text-transform:uppercase;margin:6px 0 6px;">Mỗi công ty con có</div>
+              <div class="func-row">
+                <div class="func-tag" style="border-color:#C22620;color:#C22620;">Bán hàng</div>
+                <div class="func-tag" style="border-color:#C22620;color:#C22620;">Chăm sóc & QHKH</div>
+                <div class="func-tag" style="border-color:#C22620;color:#C22620;">Kế toán bán hàng</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;padding-top:12px;padding-left:10px;min-width:110px;">
+              <div class="pn-label-top">Liên doanh</div>
+              <div class="sx-node"><div class="sx-label">Sản xuất</div><div class="sx-name">Nhà máy</div><div class="sx-sub">Liên doanh với<br>đối tác Hàn Quốc</div></div>
+              <div class="org-line-down-gray"></div>
+              <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#aaa;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px;">Bộ máy riêng</div>
+              <div class="sx-func">
+                <div class="sx-func-tag">R&D / Sản xuất</div>
+                <div class="sx-func-tag">QC / Kho</div>
+                <div class="sx-func-note">Độc lập hoàn toàn<br>với 7 pháp nhân</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">2 lý do hình thành pháp nhân</div>
+        <div class="reason-list">
+          <div class="reason-item"><div class="r-num">1</div><div><div class="r-title">Pháp lý thị trường</div><div class="r-desc">Hợp đồng và hóa đơn phải ký giữa pháp nhân với pháp nhân. Mỗi thương hiệu sản phẩm cần 1 pháp nhân riêng để vận hành hợp lệ.</div></div></div>
+          <div class="reason-item"><div class="r-num gold">2</div><div><div class="r-title">Giữ người & tạo động lực</div><div class="r-desc">Giám đốc công ty con được nhận cổ phần — tạo động lực, cắm người tài, thúc đẩy phát triển thị trường riêng.</div></div></div>
+          <div class="reason-item"><div class="r-num gray">!</div><div><div class="r-title">Bản sắc riêng từng pháp nhân</div><div class="r-desc">Tầm nhìn, Sứ mệnh, Website, Fanpage riêng — mỗi công ty con vận hành như một thực thể độc lập.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-bar"><div class="ib-label">Hệ quả</div><div class="ib-text">7 pháp nhân = 7 "vương quốc" với bộ máy bán hàng riêng. SDTC hình thành theo <strong>lịch sử pháp nhân</strong> — không theo chức năng, không theo thị trường. Khi thị trường chững lại, các pháp nhân quay sang <strong>cạnh tranh nội bộ</strong> thay vì bổ trợ nhau.</div></div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide" id="s6">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s6{font-family:'Aptos Display',sans-serif;background:#fff;max-width:100%;overflow:hidden;}
+  .s6 .s-header{background:#C22620;padding:22px 36px 18px;position:relative;}
+  .s6 .s-header::after{content:'';position:absolute;bottom:-10px;left:36px;width:50px;height:4px;background:#D4AF37;}
+  .s6 .s-title{font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;color:#fff;margin:0;}
+  .s6 .s-sub{font-family:'Oswald',sans-serif;font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px;}
+  .s6 .s-body{padding:26px 36px 20px;}
+  .s6 .top-row{display:grid;grid-template-columns:160px 1fr;gap:14px;margin-bottom:14px;min-width:0;}
+  .s6 .trigger-box{background:#1a1a1a;border-radius:10px;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;}
+  .s6 .tr-label{font-family:'Oswald',sans-serif;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+  .s6 .tr-name{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:7px;}
+  .s6 .tr-desc{font-size:10.5px;color:rgba(255,255,255,0.6);line-height:1.55;}
+  .s6 .tr-desc strong{color:#D4AF37;font-weight:500;}
+  .s6 .shift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0;}
+  .s6 .shift-card{border-radius:9px;padding:14px 13px;background:#faf9f7;border-top:3px solid #C22620;display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .s6 .shift-card.s2{border-top-color:#D4AF37;}
+  .s6 .shift-card.s3{border-top-color:#888;}
+  .s6 .shift-card.s4{border-top-color:#333;}
+  .s6 .shift-num{font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;color:#C22620;letter-spacing:1px;text-transform:uppercase;}
+  .s6 .shift-card.s2 .shift-num{color:#B8860B;}
+  .s6 .shift-card.s3 .shift-num{color:#777;}
+  .s6 .shift-card.s4 .shift-num{color:#333;}
+  .s6 .shift-title{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;color:#1a1a1a;line-height:1.3;}
+  .s6 .ba-row{display:flex;align-items:center;gap:4px;min-width:0;}
+  .s6 .ba-box{border-radius:5px;padding:6px 6px;text-align:center;flex:1;min-width:0;}
+  .s6 .ba-before{background:#f0ede8;}
+  .s6 .ba-after{background:#fff0f0;}
+  .s6 .ba-after.gold{background:#fffbf0;}
+  .s6 .ba-after.dark{background:#f5f5f5;}
+  .s6 .ba-label{font-family:'Oswald',sans-serif;font-size:8px;color:#aaa;letter-spacing:0.5px;margin-bottom:2px;}
+  .s6 .ba-val{font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#333;line-height:1.3;}
+  .s6 .ba-val.red{color:#C22620;}
+  .s6 .ba-val.gold{color:#B8860B;}
+  .s6 .ba-arr{color:#C22620;font-size:12px;font-weight:700;flex-shrink:0;}
+  .s6 .shift-desc{font-size:10.5px;color:#555;line-height:1.55;}
+  .s6 .shift-desc strong{font-weight:500;color:#C22620;}
+  .s6 .shift-card.s2 .shift-desc strong{color:#B8860B;}
+  .s6 .shift-card.s4 .shift-desc strong{color:#333;}
+  .s6 .conclusion-bar{background:#C22620;border-radius:8px;padding:12px 18px;display:flex;align-items:flex-start;gap:12px;}
+  .s6 .conc-icon{width:26px;height:26px;border-radius:5px;background:rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#D4AF37;margin-top:1px;}
+  .s6 .conc-text{font-size:12px;color:#fff;line-height:1.6;}
+  .s6 .conc-text strong{color:#D4AF37;font-weight:500;}
+  .s6 .footer{background:#1a1a1a;padding:10px 36px;display:flex;justify-content:space-between;align-items:center;}
+  .s6 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);}
+  .s6 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s6">
+  <div class="s-header"><h1 class="s-title">Thị trường dịch chuyển</h1><p class="s-sub">Tác nhân kích hoạt & 4 dịch chuyển cốt lõi</p></div>
+  <div class="s-body">
+    <div class="top-row">
+      <div class="trigger-box"><div class="tr-label">Tác nhân bên ngoài</div><div class="tr-name">Covid-19</div><div class="tr-desc">Không phải nguyên nhân gốc — là tác nhân <strong>kích hoạt</strong> làm bộc lộ sự mất cân bằng cấu trúc đã tích lũy trong ngành.</div></div>
+      <div class="shift-grid">
+        <div class="shift-card"><div class="shift-num">Dịch chuyển 01</div><div class="shift-title">Cấu trúc thị trường đảo chiều</div><div class="ba-row"><div class="ba-box ba-before"><div class="ba-label">Trước</div><div class="ba-val">Nông hộ ~70%</div></div><div class="ba-arr">→</div><div class="ba-box ba-after"><div class="ba-label">Sau</div><div class="ba-val red">Tập đoàn 50–70%</div></div></div><div class="shift-desc"><strong>70% đại lý và nông hộ nhỏ lẻ phá sản</strong>. Tập đoàn lớn (Hòa Phát, CP, Dabaco...) chiếm lĩnh. Dự báo 3 năm tới: 70–80% thị phần.</div></div>
+        <div class="shift-card s2"><div class="shift-num">Dịch chuyển 02</div><div class="shift-title">Mô hình chăn nuôi tái cấu trúc</div><div class="ba-row"><div class="ba-box ba-before"><div class="ba-label">Trước</div><div class="ba-val">Nông hộ tự đầu tư</div></div><div class="ba-arr" style="color:#B8860B;">→</div><div class="ba-box ba-after gold"><div class="ba-label">Sau</div><div class="ba-val gold">Tập đoàn bao thầu</div></div></div><div class="shift-desc">Nông hộ mất vốn — <strong>không còn tự mua thuốc</strong>. Tập đoàn bao thầu toàn bộ: cấp giống, thuốc, thức ăn — nông hộ chăn nuôi gia công.</div></div>
+        <div class="shift-card s3"><div class="shift-num">Dịch chuyển 03</div><div class="shift-title">Kênh mua hàng thay đổi hoàn toàn</div><div class="ba-row"><div class="ba-box ba-before"><div class="ba-label">Trước</div><div class="ba-val">Halo→Đại lý→Nông hộ</div></div><div class="ba-arr" style="color:#777;">→</div><div class="ba-box ba-after dark"><div class="ba-label">Sau</div><div class="ba-val">Tập đoàn→Hãng</div></div></div><div class="shift-desc">Tập đoàn có Phòng Mua hàng & Kỹ thuật chuyên nghiệp — <strong>đàm phán thẳng với hãng</strong>. Đại lý gần như không còn đất sống.</div></div>
+        <div class="shift-card s4"><div class="shift-num">Dịch chuyển 04</div><div class="shift-title">Kênh phân phối mới xuất hiện</div><div class="ba-row"><div class="ba-box ba-before"><div class="ba-label">Trước</div><div class="ba-val">Offline qua đại lý</div></div><div class="ba-arr" style="color:#333;">→</div><div class="ba-box ba-after dark"><div class="ba-label">Song song</div><div class="ba-val">Online trực tiếp</div></div></div><div class="shift-desc">Đối thủ bán trực tiếp qua nền tảng online. Nông hộ còn lại <strong>đặt mua trực tiếp</strong>. Halo không có hạ tầng cho kênh này.</div></div>
+      </div>
+    </div>
+    <div class="conclusion-bar"><div class="conc-icon">!</div><div class="conc-text">Toàn bộ mô hình phân phối 20 năm của Halo <strong>gần như đóng cửa hoàn toàn</strong> — không phải vì Halo làm sai, mà vì thị trường tái cấu trúc đồng thời ở tất cả các tầng. Halo không mất một kênh — <strong>Halo mất toàn bộ thị trường cùng một lúc.</strong></div></div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide" id="s7">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s7{font-family:'Aptos Display',sans-serif;background:#fff;max-width:100%;overflow:hidden;}
+  .s7 .s-header{background:#C22620;padding:22px 36px 18px;position:relative;}
+  .s7 .s-header::after{content:'';position:absolute;bottom:-10px;left:36px;width:50px;height:4px;background:#D4AF37;}
+  .s7 .s-title{font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;color:#fff;margin:0;}
+  .s7 .s-sub{font-family:'Oswald',sans-serif;font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px;}
+  .s7 .s-body{padding:26px 36px 20px;}
+  .s7 .col-title{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:11px;padding-bottom:6px;border-bottom:1px solid #ede9e2;}
+  .s7 .panel{background:#faf9f7;border-radius:10px;padding:15px 16px;}
+  .s7 .four-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:13px;}
+  .s7 .item-list{display:flex;flex-direction:column;gap:7px;}
+  .s7 .item{display:flex;gap:8px;align-items:flex-start;}
+  .s7 .dot{width:3px;height:3px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+  .s7 .dot-r{background:#C22620;}
+  .s7 .dot-g{background:#D4AF37;}
+  .s7 .dot-d{background:#555;}
+  .s7 .dot-m{background:#aaa;}
+  .s7 .itext{font-size:11.5px;color:#444;line-height:1.55;}
+  .s7 .itext strong{font-weight:500;color:#C22620;}
+  .s7 .itext.gold strong{color:#B8860B;}
+  .s7 .stat-tag{display:inline-block;margin-top:7px;background:#fff0f0;border:1px solid #f5c5c5;border-radius:4px;padding:3px 9px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#C22620;}
+  .s7 .stat-tag.gold{background:#fffbf0;border-color:#e8d888;color:#9a7200;}
+  .s7 .insight-bar{background:#1a1a1a;border-radius:8px;padding:11px 18px;display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;}
+  .s7 .ib-label{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;color:#D4AF37;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+  .s7 .ib-text{font-size:11.5px;color:rgba(255,255,255,0.85);line-height:1.6;}
+  .s7 .ib-text strong{color:#D4AF37;font-weight:500;}
+  .s7 .footer{background:#1a1a1a;padding:10px 36px;display:flex;justify-content:space-between;align-items:center;}
+  .s7 .ft{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);}
+  .s7 .ft-gold{font-family:'Oswald',sans-serif;font-size:11px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s7">
+  <div class="s-header"><h1 class="s-title">Bên trong tổ chức — Những tồn tại</h1><p class="s-sub">Bối cảnh internal AS-IS trước tái cấu trúc</p></div>
+  <div class="s-body">
+    <div class="four-col">
+      <div class="panel">
+        <div class="col-title">Cấu trúc tổ chức</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-r"></div><div class="itext">7 pháp nhân vận hành như <strong>"vương quốc riêng"</strong> — không bổ trợ lẫn nhau</div></div>
+          <div class="item"><div class="dot dot-r"></div><div class="itext">Nhiều tầng quản lý — thông tin trung chuyển chậm qua nhiều cấp</div></div>
+          <div class="item"><div class="dot dot-r"></div><div class="itext">Cấu trúc hình thành theo <strong>lịch sử pháp nhân</strong> — không theo chức năng, không theo thị trường</div></div>
+          <div class="item"><div class="dot dot-r"></div><div class="itext">Không có Khối Phát triển Sản phẩm — không ai nghiên cứu thị trường, vòng đời sản phẩm, đối thủ</div></div>
+          <div class="stat-tag">1 tờ trình → 5–7 cấp phê duyệt</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Văn hóa & Con người</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-g"></div><div class="itext gold">Khi thị trường chững lại: các công ty con <strong>cạnh tranh, kiện cáo, cướp khách hàng</strong> và chê bai lẫn nhau</div></div>
+          <div class="item"><div class="dot dot-g"></div><div class="itext">Chính sách cào bằng: tăng lương <strong>400.000đ/năm</strong> đồng đều — không gắn với hiệu quả</div></div>
+          <div class="item"><div class="dot dot-g"></div><div class="itext">Các HOD không làm việc được với nhau — một số chỉ TGĐ mới làm việc được cùng</div></div>
+          <div class="item"><div class="dot dot-g"></div><div class="itext">Quy trình và hệ thống vận hành theo kinh nghiệm cá nhân — không có SOP</div></div>
+          <div class="stat-tag gold">105 người nghỉ việc năm 2021</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Nhân sự — Trung thành hay Gánh nặng?</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Nhiều nhân viên thâm niên lâu năm — ở lại vì quán tính và môi trường an toàn, không phải vì năng lực phát triển</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Đội sales 180 bác sĩ thú y <strong>trẻ tuổi</strong> — giỏi kỹ thuật, phù hợp thị trường nông hộ cũ, không có kinh nghiệm thương mại</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext"><strong>Thâm niên ≠ năng lực.</strong> Trung thành ≠ đúng người đúng việc. Nhân sự thâm niên trở thành điểm cản khi tổ chức cần thay đổi</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Nhân sự giỏi rủ nhau đi làm cho đối thủ — thị trường TP.HCM gần như về Zero</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Quy trình & Luồng vận hành</div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-m"></div><div class="itext">Các đơn vị không giao tiếp được với nhau — đứt gãy cả ngang lẫn dọc</div></div>
+          <div class="item"><div class="dot dot-m"></div><div class="itext">Đơn vị hỗ trợ không tương thích với đơn vị kinh doanh</div></div>
+          <div class="item"><div class="dot dot-m"></div><div class="itext">Dự án bỏ ngỏ — không ai thúc đẩy về đích</div></div>
+          <div class="item"><div class="dot dot-m"></div><div class="itext">Tắc nghẽn ở mọi tầng — không có luồng thông suốt</div></div>
+          <div class="item"><div class="dot dot-m"></div><div class="itext">Doanh thu giảm liên tục dù tài sản tích lũy lớn</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-bar"><div class="ib-label">Chẩn đoán</div><div class="ib-text">Tổ chức bị <strong>tắc nghẽn từ bên trong</strong> — cấu trúc phản ánh lịch sử, không phản ánh chiến lược. Thành công tài chính 20 năm đã <strong>che lấp toàn bộ những tồn tại này</strong>. Khi thị trường dịch chuyển, không có một tầng nào trong tổ chức được chuẩn bị để phản ứng.</div></div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide" id="s8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s8{font-family:'Aptos Display',sans-serif;background:#fff;width:100%;}
+  .s8 .s-header{background:#C22620;padding:20px 28px 16px;position:relative;}
+  .s8 .s-header::after{content:'';position:absolute;bottom:-10px;left:28px;width:50px;height:4px;background:#D4AF37;}
+  .s8 .s-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;color:#fff;margin:0;}
+  .s8 .s-sub{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.65);margin-top:4px;}
+  .s8 .s-body{padding:24px 28px 18px;width:100%;}
+  .s8 .col-title{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #ede9e2;}
+  .s8 .panel{background:#faf9f7;border-radius:8px;padding:13px 14px;}
+  .s8 .three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;width:100%;}
+  .s8 .item-list{display:flex;flex-direction:column;gap:6px;}
+  .s8 .item{display:flex;gap:7px;align-items:flex-start;}
+  .s8 .dot{width:3px;height:3px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+  .s8 .dot-r{background:#C22620;}
+  .s8 .dot-g{background:#D4AF37;}
+  .s8 .dot-d{background:#555;}
+  .s8 .itext{font-size:11px;color:#444;line-height:1.5;}
+  .s8 .itext strong{font-weight:500;color:#C22620;}
+  .s8 .itext.gold strong{color:#B8860B;}
+  .s8 .btgd-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .s8 .btgd-table th{font-family:'Oswald',sans-serif;font-size:8px;font-weight:500;color:#aaa;letter-spacing:1px;text-transform:uppercase;padding:0 0 6px;text-align:left;border-bottom:1px solid #ede9e2;}
+  .s8 .btgd-table th:nth-child(1){width:22%;}
+  .s8 .btgd-table th:nth-child(2){width:30%;}
+  .s8 .btgd-table th:nth-child(3){width:48%;}
+  .s8 .btgd-table td{font-size:10.5px;color:#444;padding:6px 4px 5px;vertical-align:top;border-bottom:1px solid #f5f2ee;line-height:1.45;}
+  .s8 .btgd-table td:first-child{font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#C22620;padding-right:6px;}
+  .s8 .btgd-table td em{color:#777;font-style:normal;font-size:10px;}
+  .s8 .btgd-table tr:last-child td{border-bottom:none;}
+  .s8 .mau-thuan{margin-top:9px;background:#fff0f0;border:1px solid #f5c5c5;border-radius:6px;padding:7px 10px;}
+  .s8 .mt-label{font-family:'Oswald',sans-serif;font-size:8px;color:#C22620;letter-spacing:1px;margin-bottom:2px;}
+  .s8 .mt-text{font-size:10.5px;color:#555;line-height:1.45;}
+  .s8 .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px;}
+  .s8 .stat-box{background:#fff;border:0.5px solid #e8e5e0;border-radius:6px;padding:8px 8px;text-align:center;}
+  .s8 .stat-val{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:#C22620;line-height:1;}
+  .s8 .stat-val.gold{color:#B8860B;}
+  .s8 .stat-label{font-size:9.5px;color:#888;margin-top:3px;line-height:1.35;}
+  .s8 .focus-list{display:flex;flex-direction:column;gap:7px;}
+  .s8 .focus-item{border-radius:6px;padding:9px 11px;}
+  .s8 .fi-red{background:#fff8f8;border:1px solid #e8c0c0;border-left:3px solid #C22620;border-radius:0 6px 6px 0;}
+  .s8 .fi-gold{background:#fffdf5;border:1px solid #e8dfa0;border-left:3px solid #D4AF37;border-radius:0 6px 6px 0;}
+  .s8 .fi-dark{background:#f8f8f8;border:1px solid #ddd;border-left:3px solid #333;border-radius:0 6px 6px 0;}
+  .s8 .fi-label{font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+  .s8 .fi-label.red{color:#C22620;}
+  .s8 .fi-label.gold{color:#B8860B;}
+  .s8 .fi-label.dark{color:#444;}
+  .s8 .fi-text{font-size:11px;color:#444;line-height:1.5;}
+  .s8 .insight-bar{background:#1a1a1a;border-radius:7px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;width:100%;}
+  .s8 .ib-label{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;color:#D4AF37;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+  .s8 .ib-text{font-size:11px;color:rgba(255,255,255,0.85);line-height:1.55;}
+  .s8 .ib-text strong{color:#D4AF37;font-weight:500;}
+  .s8 .footer{background:#1a1a1a;padding:9px 28px;display:flex;justify-content:space-between;align-items:center;width:100%;}
+  .s8 .ft{font-family:'Oswald',sans-serif;font-size:10px;color:rgba(255,255,255,0.35);}
+  .s8 .ft-gold{font-family:'Oswald',sans-serif;font-size:10px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s8">
+  <div class="s-header"><h1 class="s-title">Bộ máy lãnh đạo & Phân tán nguồn lực</h1><p class="s-sub">Ban Tổng Giám đốc — Cơ chế vận hành — Triết lý nguồn lực</p></div>
+  <div class="s-body">
+    <div class="three-col">
+      <div class="panel">
+        <div class="col-title">Ban Tổng Giám đốc — 3 người</div>
+        <table class="btgd-table">
+          <tr><th>Vị trí</th><th>Phụ trách</th><th>Bất cập</th></tr>
+          <tr><td>TGĐ (~50t)</td><td>Marketing + Phát triển SP</td><td><em>Bác sĩ thú y, ôm 2 chức năng cốt lõi. Tự sửa tờ trình, công văn. Giao việc không follow-up → không dự án nào hoàn thành.</em></td></tr>
+          <tr><td>Phó TGĐ 1</td><td>7 công ty con</td><td><em>Ra quyết định đơn phương. Tầm kiểm soát quá rộng.</em></td></tr>
+          <tr><td>Phó TGĐ 2</td><td>Kế toán, Thu mua, Logistics, IT</td><td><em>Quy trình phê duyệt nặng — 1 phê duyệt mất tới 2 tháng.</em></td></tr>
+        </table>
+        <div class="mau-thuan"><div class="mt-label">Mâu thuẫn BTGĐ</div><div class="mt-text">Ba người không hợp tác, mâu thuẫn ngầm kéo dài. Tuổi trung bình BĐG: 44. Vận hành bằng kinh nghiệm — không có nền tảng quản trị bài bản.</div></div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Chỉ số cấu trúc quản lý</div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">~20</div><div class="stat-label">TGĐ/GĐ các cấp trong 770 người</div></div>
+          <div class="stat-box"><div class="stat-val gold">~54</div><div class="stat-label">Trưởng phòng / Phó phòng</div></div>
+          <div class="stat-box"><div class="stat-val">1:3</div><div class="stat-label">Quản lý / Nhân viên</div></div>
+        </div>
+        <div class="item-list">
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Trưởng phòng không hoàn thành → bổ nhiệm thêm phó phòng trợ lực → tầng quản lý phình liên tục</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Các HOD không làm việc được với nhau — một số chỉ TGĐ mới làm việc được cùng</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Nhân sự: tính lương, thủ tục hành chính — không có hoạt động QTNL hiện đại</div></div>
+          <div class="item"><div class="dot dot-d"></div><div class="itext">Kế toán bán hàng nhân bản ở từng công ty con — không kiểm soát tổng thể</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="col-title">Không Stay Focused — Phân tán nguồn lực</div>
+        <div class="focus-list">
+          <div class="focus-item fi-gold"><div class="fi-label gold">Đầu tư tài sản bên ngoài</div><div class="fi-text">Công ty góp vốn mua đất. Lãnh đạo/cổ đông cùng góp tiền mua đất chung — coi là benefits của lãnh đạo.</div></div>
+          <div class="focus-item fi-dark"><div class="fi-label dark">Triết lý chi phí tối giản</div><div class="fi-text">Cắt toàn bộ đầu tư mềm: văn hóa, học tập & phát triển năng lực, môi trường làm việc, công nghệ quản trị, phát triển sản phẩm mới.</div></div>
+          <div class="focus-item fi-red"><div class="fi-label red">Hệ quả</div><div class="fi-text"><strong>Giàu về tài sản — nghèo về năng lực.</strong> Có tiền nhưng không có hệ thống, con người, sản phẩm để phản ứng khi thị trường thay đổi.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-bar"><div class="ib-label">Điểm mấu chốt</div><div class="ib-text">Toàn bộ bộ máy — từ lãnh đạo, đội ngũ đến phân bổ nguồn lực — được thiết kế để <strong>vận hành ổn định trong thị trường cũ</strong>. Không có tầng nào được chuẩn bị để nhận ra sự thay đổi, và cũng không có tầng nào được trao quyền để phản ứng.</div></div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide" id="s9">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s9{font-family:'Aptos Display',sans-serif;background:#fff;width:100%;}
+  .s9 .s-header{background:#C22620;padding:20px 28px 16px;position:relative;}
+  .s9 .s-header::after{content:'';position:absolute;bottom:-10px;left:28px;width:50px;height:4px;background:#D4AF37;}
+  .s9 .s-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;color:#fff;margin:0;}
+  .s9 .s-sub{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.65);margin-top:4px;}
+  .s9 .s-body{padding:24px 28px 18px;width:100%;}
+  .s9 .context-box{background:#faf9f7;border-radius:8px;padding:12px 16px;margin-bottom:14px;border-left:4px solid #D4AF37;}
+  .s9 .ctx-text{font-size:11.5px;color:#444;line-height:1.6;}
+  .s9 .ctx-text strong{color:#C22620;font-weight:500;}
+  .s9 .gap-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:14px;}
+  .s9 .gap-table thead th{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;color:#fff;letter-spacing:1.5px;text-transform:uppercase;padding:8px 10px;text-align:left;}
+  .s9 .gap-table thead{background:#1a1a1a;}
+  .s9 .gap-table thead th:nth-child(1){width:14%;border-radius:6px 0 0 0;}
+  .s9 .gap-table thead th:nth-child(2){width:28%;}
+  .s9 .gap-table thead th:nth-child(3){width:28%;}
+  .s9 .gap-table thead th:nth-child(4){width:30%;border-radius:0 6px 0 0;}
+  .s9 .gap-table thead th:nth-child(2){color:#aaa;}
+  .s9 .gap-table thead th:nth-child(3){color:#D4AF37;}
+  .s9 .gap-table tbody tr{border-bottom:1px solid #f0ede8;}
+  .s9 .gap-table tbody tr:last-child{border-bottom:none;}
+  .s9 .gap-table tbody tr:nth-child(even){background:#fafaf8;}
+  .s9 .gap-table tbody td{font-size:11px;color:#444;padding:9px 10px;vertical-align:top;line-height:1.5;}
+  .s9 .gap-table tbody td:first-child{font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#fff;background:#C22620;vertical-align:middle;text-align:center;line-height:1.4;}
+  .s9 .gap-table tbody td strong{font-weight:500;color:#C22620;}
+  .s9 .gap-table tbody td.gap-cell{background:#fff8f0;border-left:2px solid #D4AF37;}
+  .s9 .gap-table tbody td.gap-cell strong{color:#B8860B;}
+  .s9 .insight-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .s9 .insight-box{border-radius:7px;padding:11px 14px;}
+  .s9 .ib-dark{background:#1a1a1a;}
+  .s9 .ib-red{background:#C22620;}
+  .s9 .ib-label{font-family:'Oswald',sans-serif;font-size:9px;font-weight:500;color:#D4AF37;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+  .s9 .ib-label.white{color:rgba(255,255,255,0.55);}
+  .s9 .ib-text{font-size:11px;color:rgba(255,255,255,0.85);line-height:1.6;}
+  .s9 .ib-text strong{color:#D4AF37;font-weight:500;}
+  .s9 .ib-text.white-strong strong{color:#fff;}
+  .s9 .footer{background:#1a1a1a;padding:9px 28px;display:flex;justify-content:space-between;align-items:center;width:100%;}
+  .s9 .ft{font-family:'Oswald',sans-serif;font-size:10px;color:rgba(255,255,255,0.35);}
+  .s9 .ft-gold{font-family:'Oswald',sans-serif;font-size:10px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s9">
+  <div class="s-header"><h1 class="s-title">GAP — Tổ chức được xây cho thị trường đã biến mất</h1><p class="s-sub">Khoảng cách giữa năng lực tổ chức hiện tại và yêu cầu của thị trường mới</p></div>
+  <div class="s-body">
+    <div class="context-box"><div class="ctx-text">Halo vận hành 20 năm từ kinh nghiệm và quán tính thành công — <strong>không có chiến lược bài bản, không có quản trị doanh nghiệp hệ thống.</strong> Khi thị trường ổn định, kinh nghiệm đủ để thắng. Khi thị trường dịch chuyển, không có một tầng nào trong tổ chức được chuẩn bị để phản ứng.</div></div>
+    <table class="gap-table">
+      <thead><tr><th>Tầng</th><th>AS-IS — Tổ chức đang có</th><th>Thị trường mới đòi hỏi</th><th>GAP</th></tr></thead>
+      <tbody>
+        <tr><td>Khách hàng</td><td>Đại lý cấp tỉnh/huyện + Nông hộ nhỏ lẻ</td><td>Tập đoàn lớn (Hòa Phát, CP, Dabaco...) — 50–70% thị phần</td><td class="gap-cell"><strong>Không có năng lực tiếp cận, phục vụ và đàm phán hợp đồng với tập đoàn lớn</strong></td></tr>
+        <tr><td>Kênh & Quy trình</td><td>Halo → Đại lý ôm hàng → Nông hộ. Doanh số tính theo đơn xuất cho đại lý</td><td>Halo → Hợp đồng trực tiếp với tập đoàn. Kênh online song song</td><td class="gap-cell">Toàn bộ quy trình bán hàng, hợp đồng, giao hàng trực tiếp <strong>chưa tồn tại.</strong> Không có hạ tầng kênh online</td></tr>
+        <tr><td>Năng lực đội ngũ</td><td>180 Bác sĩ Thú y — giỏi kỹ thuật, tư vấn nông hộ, tạo pull demand</td><td>Đội bán hàng chuyên biệt — đàm phán hợp đồng hàng trăm tỷ với GĐ Kỹ thuật tập đoàn</td><td class="gap-cell">Đội ngũ <strong>không có kinh nghiệm thương mại</strong>, không đủ trình độ tiếp cận tập đoàn — sai năng lực, không phải thiếu số lượng</td></tr>
+        <tr><td>Cấu trúc tổ chức</td><td>7 pháp nhân chia theo vùng/thương hiệu — vận hành độc lập, sứ quân</td><td>1 tổ chức thống nhất — chia theo Line khách hàng, dùng chung nguồn lực</td><td class="gap-cell">SDTC tạo ra <strong>xung đột nội bộ</strong>, không tương thích với mô hình kinh doanh mới</td></tr>
+        <tr><td>Lãnh đạo & Quản trị</td><td>Lãnh đạo chuyên môn ngành, micromanage, vận hành bằng kinh nghiệm. Không có chiến lược hệ thống</td><td>Lãnh đạo quản trị kinh doanh — tư duy chiến lược, dẫn dắt thay đổi, xây dựng hệ thống</td><td class="gap-cell"><strong>Không có người đủ năng lực</strong> dẫn dắt tái cấu trúc toàn diện từ bên trong</td></tr>
+      </tbody>
+    </table>
+    <div class="insight-row">
+      <div class="insight-box ib-dark"><div class="ib-label">GAP tích lũy trong 20 năm</div><div class="ib-text">GAP này không xuất hiện sau Covid. Nó tích lũy âm thầm trong 20 năm — được <strong>che lấp bởi thành công tài chính</strong> và thị trường tăng trưởng. Covid là tác nhân làm nó bộc lộ đồng thời ở tất cả các tầng.</div></div>
+      <div class="insight-box ib-red"><div class="ib-label white">Nguyên lý cốt lõi</div><div class="ib-text white-strong">Tổ chức không có chiến lược bài bản có thể thắng trong thị trường ổn định. Nhưng khi thị trường đảo chiều — <strong>không có một tầng nào có khả năng phản ứng.</strong></div></div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+  <!-- SLIDE 10 -->
+  <div class="slide" id="s10">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Aptos+Display:wght@400;500&display=swap');
+  .s10{font-family:'Aptos Display',sans-serif;background:#fff;width:100%;}
+  .s10 .s-header{background:#C22620;padding:20px 28px 16px;position:relative;}
+  .s10 .s-header::after{content:'';position:absolute;bottom:-10px;left:28px;width:50px;height:4px;background:#D4AF37;}
+  .s10 .s-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;color:#fff;margin:0;}
+  .s10 .s-sub{font-family:'Oswald',sans-serif;font-size:11px;color:rgba(255,255,255,0.65);margin-top:4px;}
+  .s10 .s-body{padding:28px 28px 20px;width:100%;}
+  .s10 .instruction{background:#faf9f7;border-radius:8px;padding:11px 16px;margin-bottom:20px;border-left:4px solid #D4AF37;display:flex;gap:10px;align-items:center;}
+  .s10 .inst-icon{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;color:#B8860B;white-space:nowrap;}
+  .s10 .inst-text{font-size:11px;color:#666;line-height:1.5;}
+  .s10 .q-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px;}
+  .s10 .q-card{border-radius:10px;padding:18px 18px 16px;background:#fff;border:1px solid #e8e5e0;border-top:3px solid #C22620;display:flex;flex-direction:column;gap:10px;}
+  .s10 .q-card.q2{border-top-color:#D4AF37;}
+  .s10 .q-card.q3{border-top-color:#555;}
+  .s10 .q-card.q4{border-top-color:#C22620;}
+  .s10 .q-num{font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;color:#C22620;letter-spacing:1.5px;}
+  .s10 .q-card.q2 .q-num{color:#B8860B;}
+  .s10 .q-card.q3 .q-num{color:#555;}
+  .s10 .q-main{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:#1a1a1a;line-height:1.35;}
+  .s10 .q-sub{font-size:11.5px;color:#666;line-height:1.6;}
+  .s10 .q-sub strong{color:#C22620;font-weight:500;}
+  .s10 .q-card.q2 .q-sub strong{color:#B8860B;}
+  .s10 .q-card.q3 .q-sub strong{color:#444;}
+  .s10 .q-hints{display:flex;flex-direction:column;gap:5px;margin-top:2px;}
+  .s10 .hint{display:flex;gap:7px;align-items:flex-start;}
+  .s10 .hint-dot{width:3px;height:3px;border-radius:50%;background:#ccc;margin-top:6px;flex-shrink:0;}
+  .s10 .hint-text{font-size:11px;color:#888;line-height:1.5;font-style:italic;}
+  .s10 .bridge-bar{background:#1a1a1a;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .s10 .bridge-left{display:flex;flex-direction:column;gap:3px;}
+  .s10 .bridge-label{font-family:'Oswald',sans-serif;font-size:9px;color:#D4AF37;letter-spacing:2px;text-transform:uppercase;}
+  .s10 .bridge-text{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:#fff;}
+  .s10 .bridge-arrow{font-family:'Oswald',sans-serif;font-size:22px;color:#D4AF37;font-weight:700;flex-shrink:0;}
+  .s10 .bridge-right{display:flex;flex-direction:column;gap:3px;text-align:right;}
+  .s10 .bridge-right .bridge-label{text-align:right;}
+  .s10 .bridge-right .bridge-text{color:#D4AF37;}
+  .s10 .footer{background:#1a1a1a;padding:9px 28px;display:flex;justify-content:space-between;align-items:center;width:100%;}
+  .s10 .ft{font-family:'Oswald',sans-serif;font-size:10px;color:rgba(255,255,255,0.35);}
+  .s10 .ft-gold{font-family:'Oswald',sans-serif;font-size:10px;color:#D4AF37;letter-spacing:1.5px;font-weight:500;}
+</style>
+<div class="s10">
+  <div class="s-header"><h1 class="s-title">Nhìn lại Halo — Thảo luận nhóm</h1><p class="s-sub">Từ tình huống thực tế đến nguyên lý quản trị tổ chức</p></div>
+  <div class="s-body">
+    <div class="instruction"><span class="inst-icon">Thảo luận nhóm</span><span class="inst-text">Dựa trên toàn bộ những gì đã phân tích về Halo — hãy cùng trả lời các câu hỏi sau. Không có đáp án đúng hay sai. Mục tiêu là kết nối tình huống với doanh nghiệp của chính mình.</span></div>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-num">Câu hỏi 01</div>
+        <div class="q-main">Sơ đồ tổ chức của Halo nằm ở đâu trong bức tranh toàn cảnh của doanh nghiệp?</div>
+        <div class="q-sub">SDTC không phải là điểm bắt đầu — nó là <strong>đầu ra của một chuỗi quyết định</strong>. Vậy chuỗi quyết định đó bắt đầu từ đâu?</div>
+        <div class="q-hints"><div class="hint"><div class="hint-dot"></div><div class="hint-text">Điều gì quyết định SDTC của Halo được thiết kế như vậy?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">Nếu thị trường không thay đổi, SDTC đó có vấn đề không?</div></div></div>
+      </div>
+      <div class="q-card q2">
+        <div class="q-num">Câu hỏi 02</div>
+        <div class="q-main">SDTC cần thỏa mãn điều kiện gì để thực sự phục vụ được bài toán kinh doanh?</div>
+        <div class="q-sub">Halo có SDTC. Nhưng SDTC đó <strong>không giúp Halo phản ứng</strong> khi thị trường thay đổi. Vì sao?</div>
+        <div class="q-hints"><div class="hint"><div class="hint-dot"></div><div class="hint-text">SDTC cần phản ánh điều gì — lịch sử hay chiến lược?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">Khi nào thì một SDTC "đúng" trở thành SDTC "sai"?</div></div></div>
+      </div>
+      <div class="q-card q3">
+        <div class="q-num">Câu hỏi 03</div>
+        <div class="q-main">Những lỗi tổ chức của Halo — doanh nghiệp của bạn có không?</div>
+        <div class="q-sub">Halo không phải trường hợp cá biệt. Hầu hết doanh nghiệp SME Việt Nam <strong>đang vận hành bằng quán tính</strong> — không phải bằng hệ thống.</div>
+        <div class="q-hints"><div class="hint"><div class="hint-dot"></div><div class="hint-text">Bạn có biết SDTC của mình đang phục vụ chiến lược nào không?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">Có bao nhiêu tầng quản lý trong tổ chức của bạn? Tại sao?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">Nếu thị trường của bạn thay đổi ngay hôm nay — tổ chức có phản ứng được không?</div></div></div>
+      </div>
+      <div class="q-card q4">
+        <div class="q-num">Câu hỏi 04</div>
+        <div class="q-main">CEO cần nhìn SDTC từ góc độ nào để không rơi vào bẫy của Halo?</div>
+        <div class="q-sub">Halo có đủ tiền, đủ người, đủ thương hiệu — nhưng vẫn không phản ứng được. <strong>Vấn đề không phải là nguồn lực — mà là thiết kế hệ thống.</strong></div>
+        <div class="q-hints"><div class="hint"><div class="hint-dot"></div><div class="hint-text">CEO cần chịu trách nhiệm gì với SDTC của tổ chức?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">Khi nào thì cần xem lại và tái thiết kế SDTC?</div></div><div class="hint"><div class="hint-dot"></div><div class="hint-text">SDTC liên kết như thế nào với chiến lược kinh doanh, năng lực tổ chức và con người?</div></div></div>
+      </div>
+    </div>
+    <div class="bridge-bar">
+      <div class="bridge-left"><div class="bridge-label">Vừa xong</div><div class="bridge-text">Case Halo — Tình huống thực tế</div></div>
+      <div class="bridge-arrow">→</div>
+      <div class="bridge-right"><div class="bridge-label">Tiếp theo</div><div class="bridge-text">Khung tư duy: Thiết kế tổ chức theo bối cảnh</div></div>
+    </div>
+  </div>
+  <div class="footer"><span class="ft">XLeaders Academy</span><span class="ft-gold">XLEADERS</span><span class="ft">xleaders.vn</span></div>
+</div>
+  </div>
+
+</div><!-- /deck-wrap -->
+
+<div class="nav-bar">
+  <button class="nav-btn" id="bp" onclick="go(-1)" disabled>← Trước</button>
+  <div class="nav-center">
+    <div class="progress-track"><div class="progress-fill" id="pf" style="width:9.09%"></div></div>
+    <div class="counter" id="ctr">1 / 11</div>
+  </div>
+  <button class="nav-btn" id="bn" onclick="go(1)">Tiếp →</button>
+</div>
+
+<script>
+const sl=document.querySelectorAll('.slide');
+const N=sl.length;
+let c=0;
+function sh(n){
+  sl[c].classList.remove('on');
+  c=Math.max(0,Math.min(n,N-1));
+  sl[c].classList.add('on');
+  document.getElementById('bp').disabled=c===0;
+  document.getElementById('bn').disabled=c===N-1;
+  document.getElementById('pf').style.width=((c+1)/N*100)+'%';
+  document.getElementById('ctr').textContent=(c+1)+' / '+N;
+}
+function go(d){sh(c+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+  if(e.key==='Home')sh(0);
+  if(e.key==='End')sh(N-1);
+});
+</script>
+</body>
+</html>
